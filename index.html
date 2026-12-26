@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#e3122b" />
+  <title>UNIQ BURGER — Swipe it. Stack it. Watch it being packed.</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ============ PRELOADER ============ -->
+  <div class="preloader" id="preloader">
+    <div class="preloader__logo" id="preloaderLogo">
+      <span class="preloader__bun preloader__bun--top"></span>
+      <span class="preloader__letter" style="--i:0">U</span>
+      <span class="preloader__letter" style="--i:1">N</span>
+      <span class="preloader__letter" style="--i:2">I</span>
+      <span class="preloader__letter" style="--i:3">Q</span>
+      <span class="preloader__word">BURGER</span>
+      <span class="preloader__bun preloader__bun--bottom"></span>
+      <span class="preloader__burst"></span>
+    </div>
+  </div>
+
+  <!-- ============ NAV BAR ============ -->
+  <header class="nav" id="nav">
+    <a class="nav__logo" id="navLogo" href="#s-combos">UNIQ<span>BURGER</span></a>
+    <nav class="nav__rail" id="navRail" aria-label="Sections"></nav>
+    <button class="nav__order" id="navOrder" type="button" title="Your order">
+      <span class="nav__order-weight" id="navWeight">0 g</span>
+      <span class="nav__order-dot">·</span>
+      <span class="nav__order-price" id="navPrice">$0</span>
+    </button>
+  </header>
+
+  <!-- ============ SCENE ============ -->
+  <main class="scene" id="scene">
+
+    <!-- 1 / COMBOS -->
+    <section class="panel panel--combo" id="s-combos" data-name="Combos">
+      <div class="combo" id="combo">
+        <div class="combo__bg" id="comboBg"></div>
+        <div class="combo__name" id="comboName"></div>
+        <div class="combo__stage" id="comboStage">
+          <div class="combo__food" id="comboFood"></div>
+        </div>
+        <div class="combo__info">
+          <div class="combo__weight" id="comboWeight"></div>
+          <p class="combo__line" id="comboLine"></p>
+          <div class="combo__price" id="comboPrice"></div>
+          <button class="btn btn--add" id="comboAdd" type="button">Add to order</button>
+        </div>
+        <button class="combo__nav combo__nav--prev" id="comboPrev" type="button" aria-label="Previous combo">‹</button>
+        <button class="combo__nav combo__nav--next" id="comboNext" type="button" aria-label="Next combo">›</button>
+        <div class="combo__dots" id="comboDots"></div>
+      </div>
+    </section>
+
+    <!-- 2 / BURGER -->
+    <section class="panel panel--tall" id="s-burger" data-name="Burger">
+      <div class="burger" id="burger">
+        <div class="burger__stage">
+          <div class="burger__weight" id="burgerWeight">0<small>g</small></div>
+          <div class="burger__stack" id="burgerStack"></div>
+          <div class="burger__hint">scroll to stack ↓</div>
+        </div>
+        <aside class="burger__list" id="burgerList"></aside>
+        <button class="btn btn--add burger__add" id="burgerAdd" type="button">Add burger to order</button>
+      </div>
+    </section>
+
+    <!-- 3 / MENU BOOK -->
+    <section class="panel panel--tall" id="s-menu" data-name="Menu">
+      <div class="menu" id="menu">
+        <div class="menu__stage">
+          <div class="book" id="book">
+            <div class="book__page book__page--left" id="bookLeft"></div>
+            <div class="book__page book__page--right" id="bookRight"></div>
+            <div class="book__spine"></div>
+          </div>
+          <div class="menu__progress" id="menuProgress"></div>
+        </div>
+        <p class="menu__hint">scroll to turn the pages · tap a dish to stamp it</p>
+      </div>
+    </section>
+
+    <!-- 4 / RANGE -->
+    <section class="panel panel--range" id="s-range" data-name="Range">
+      <div class="range" id="range">
+        <div class="range__tabs" id="rangeTabs"></div>
+        <div class="range__wall" id="rangeWall">
+          <div class="range__cards" id="rangeCards"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5 / SCALE -->
+    <section class="panel panel--scale" id="s-scale" data-name="Scale">
+      <div class="scale" id="scale">
+        <div class="scale__tray" id="scaleTray"></div>
+        <div class="scale__device">
+          <div class="scale__pan" id="scalePan">
+            <div class="scale__pile" id="scalePile"></div>
+          </div>
+          <div class="scale__body">
+            <div class="scale__dial"><div class="scale__needle" id="scaleNeedle"></div></div>
+            <div class="scale__readout">
+              <span id="scaleWeight">0 g</span> · <span id="scalePrice">$0</span>
+            </div>
+            <div class="scale__combo" id="scaleCombo"></div>
+          </div>
+          <div class="scale__controls">
+            <button class="btn btn--add" id="scaleAdd" type="button">Add all to order</button>
+            <button class="btn btn--ghost" id="scaleClear" type="button">Clear pan</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6 / PIZZA -->
+    <section class="panel panel--tall" id="s-pizza" data-name="Pizza">
+      <div class="pizza" id="pizza">
+        <div class="pizza__stage">
+          <div class="pizza__wheel" id="pizzaWheel">
+            <div class="pizza__base" id="pizzaBase"></div>
+            <div class="pizza__slice" id="pizzaSlice"></div>
+            <div class="pizza__cheese" id="pizzaCheese"></div>
+          </div>
+          <div class="pizza__cheeselen">cheese: <span id="cheeseLen">0</span> cm</div>
+        </div>
+        <div class="pizza__controls">
+          <span class="pizza__label">Topping</span>
+          <div class="pizza__toppings" id="pizzaToppings"></div>
+          <p class="pizza__hint">drag to spin · scroll to pull a slice</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7 / OFFERS -->
+    <section class="panel panel--offer" id="s-offers" data-name="Offers">
+      <div class="offers" id="offers">
+        <div class="offers__stack" id="offerStack"></div>
+        <div class="offers__nav" id="offerDots"></div>
+        <button class="offers__arrow offers__arrow--prev" id="offerPrev" type="button" aria-label="Previous offer">‹</button>
+        <button class="offers__arrow offers__arrow--next" id="offerNext" type="button" aria-label="Next offer">›</button>
+      </div>
+    </section>
+
+    <!-- 8 / PHOTO BLOCKS -->
+    <section class="panel panel--blocks" id="s-photos" data-name="Photos">
+      <div class="blocks" id="blocks">
+        <div class="blocks__grid" id="blocksGrid"></div>
+        <div class="blocks__caption" id="blocksCaption"></div>
+        <div class="blocks__thumbs" id="blocksThumbs"></div>
+      </div>
+    </section>
+
+    <!-- 9 / ORDER + PACKING -->
+    <section class="panel panel--order" id="s-order" data-name="Order">
+      <div class="order" id="order">
+        <div class="order__slip" id="orderSlip">
+          <h3 class="order__title">YOUR ORDER</h3>
+          <ul class="order__lines" id="orderLines"></ul>
+          <div class="order__totals">
+            <span id="orderWeight">0 g</span>
+            <span id="orderPrice">$0</span>
+          </div>
+        </div>
+        <form class="order__form" id="orderForm">
+          <h3 class="order__title">PICK UP</h3>
+          <label>Name<input type="text" id="fName" placeholder="Your name" required /></label>
+          <label>When<select id="fTime">
+            <option>ASAP</option><option>12:30</option><option>13:00</option><option>19:00</option>
+          </select></label>
+          <button class="btn btn--pack" id="packBtn" type="submit">Place order</button>
+        </form>
+        <div class="packing" id="packing" aria-hidden="true">
+          <div class="packing__box" id="packBox"><span>PIZZA</span></div>
+          <div class="packing__bag" id="packBag"><span class="packing__sticker" id="packSticker"></span></div>
+          <div class="packing__slip" id="packSlip"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10 / FOOTER PLAYGROUND -->
+    <section class="panel panel--footer" id="s-footer" data-name="Uniq">
+      <canvas class="footer__canvas" id="footerCanvas"></canvas>
+      <div class="footer__word">UNIQ</div>
+      <div class="footer__bar">
+        <span>Open daily 11–23</span>
+        <span>·</span>
+        <a href="#s-combos">Menu</a>
+        <span>·</span>
+        <a href="#s-order">Order</a>
+        <span>·</span>
+        <button class="btn btn--add" id="footerOrder" type="button">Order now</button>
+      </div>
+      <p class="footer__hint">knock the food about with your mouse or finger</p>
+    </section>
+
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
